@@ -20,6 +20,7 @@
 #include "chrome/common/buildflags.h"
 #if BUILDFLAG(ENABLE_CUSTOM_BROWSER)
 #include "content/public/common/url_constants.h"
+#include "custom_browser/browser/nexus/nexus_release_e2e_switch.h"
 #include "custom_browser/common/url_constants.h"
 #endif
 #include "chrome/common/pref_names.h"
@@ -140,12 +141,7 @@ bool IsInspectionAllowed(Profile* profile, content::WebContents* web_contents) {
   const GURL& url = web_contents->GetURL();
   if (url.SchemeIs(content::kChromeUIScheme) &&
       url.GetHost() == custom_browser::kChromeUICustomBrowserHost) {
-    // Keep the custom top-chrome WebUI inspectable for debugging.
-#if DCHECK_IS_ON()
-    return true;
-#else
-    return false;
-#endif
+    return nexus::IsTopChromeInspectable();
   }
 #endif
 
