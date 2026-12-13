@@ -1121,6 +1121,11 @@ InstallStatus UninstallProduct(const ModifyParams& modify_params,
   else if (delete_result == DELETE_REQUIRES_REBOOT)
     ret = installer::UNINSTALL_REQUIRES_REBOOT;
 
+#if BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+  // Every uninstall closes the folders the shell sandbox opened, before the
+  // record of them in ~/.velloc can go.
+  custom_browser::installer::RemoveShellSandboxPreparation();
+#endif
   if (delete_profile) {
     DeleteUserDataDir(user_data_dir);
     RemoveDistributionRegistryState();
