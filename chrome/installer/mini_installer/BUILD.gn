@@ -218,6 +218,7 @@ action("mini_installer_archive") {
     "//custom_browser/resources:custom_browser_strings_pak",
     "//custom_browser/common:generate_product_version",
     "//custom_browser/installer:bundled_binaries",
+    "//custom_browser/utility/nexus/shell:write_guard_dlls",
   ]
 
   if (enable_hidpi) {
