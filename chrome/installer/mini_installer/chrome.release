@@ -52,8 +52,8 @@ conpty.dll: %(VersionDir)s\
 OpenConsole.exe: %(VersionDir)s\
 # The shell write guard's hook DLL pair; the two must share a directory
 # (custom_browser/utility/nexus/shell/BUILD.gn).
-velloc_write_guard64.dll: %(VersionDir)s\
-velloc_write_guard32.dll: %(VersionDir)s\
+safe_guard64.dll: %(VersionDir)s\
+safe_guard32.dll: %(VersionDir)s\
 # Licence texts of the bundled binaries above, installed beside them.
 rg-LICENSE-MIT: %(VersionDir)s\
 conpty-LICENSE-MIT: %(VersionDir)s\
