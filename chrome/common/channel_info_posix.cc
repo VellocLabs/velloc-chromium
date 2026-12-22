@@ -16,6 +16,7 @@
 #include "base/version_info/nix/version_extra_utils.h"
 #include "build/branding_buildflags.h"
 #include "build/build_config.h"
+#include "chrome/common/buildflags.h"
 #include "components/version_info/version_info.h"
 
 namespace chrome {
@@ -148,7 +149,11 @@ std::string GetDesktopName(base::Environment* env) {
   if (name.has_value() && !name.value().empty()) {
     return name.value();
   }
+#if BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+  return "velloc.desktop";
+#else
   return "chromium-browser.desktop";
+#endif
 #endif
 }
 #endif  // BUILDFLAG(IS_LINUX)

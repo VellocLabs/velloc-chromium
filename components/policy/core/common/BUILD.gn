@@ -533,6 +533,10 @@ source_set("policy_path_constants") {
   # NOTE: This target is intentionally separated from other targets, with
   # minimal dependencies.
   deps = [ "//build:branding_buildflags" ]
+
+  if (is_linux && enable_custom_browser) {
+    defines = [ "CUSTOM_BROWSER_LINUX_PATHS" ]
+  }
 }
 
 source_set("unit_tests") {

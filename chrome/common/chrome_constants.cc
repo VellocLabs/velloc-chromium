@@ -16,6 +16,11 @@
 #define CHROME_EXE_FILENAME FPL("chrome.exe")
 #endif
 
+// custom_browser (Velloc): the Linux binary takes the same name.
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+#include "custom_browser/exe_name.h"
+#endif
+
 #define FPL FILE_PATH_LITERAL
 
 namespace chrome {
@@ -54,6 +59,10 @@ const base::FilePath::CharType kHelperProcessExecutableName[] =
 const base::FilePath::CharType kBrowserProcessExecutableName[] = FPL("chrome");
 const base::FilePath::CharType kHelperProcessExecutableName[] =
     FPL("sandboxed_process");
+#elif BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+const base::FilePath::CharType kBrowserProcessExecutableName[] =
+    FPL(CUSTOM_BROWSER_EXE_BASENAME);
+const base::FilePath::CharType kHelperProcessExecutableName[] = FPL("exe");
 #elif BUILDFLAG(IS_POSIX)
 const base::FilePath::CharType kBrowserProcessExecutableName[] = FPL("chrome");
 // Helper processes end up with a name of "exe" due to execing via
@@ -83,6 +92,11 @@ const base::FilePath::CharType kHelperProcessExecutablePath[] =
 #elif BUILDFLAG(IS_ANDROID)
 const base::FilePath::CharType kBrowserProcessExecutablePath[] = FPL("chrome");
 const base::FilePath::CharType kHelperProcessExecutablePath[] = FPL("chrome");
+#elif BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+const base::FilePath::CharType kBrowserProcessExecutablePath[] =
+    FPL(CUSTOM_BROWSER_EXE_BASENAME);
+const base::FilePath::CharType kHelperProcessExecutablePath[] =
+    FPL(CUSTOM_BROWSER_EXE_BASENAME);
 #elif BUILDFLAG(IS_POSIX)
 const base::FilePath::CharType kBrowserProcessExecutablePath[] = FPL("chrome");
 const base::FilePath::CharType kHelperProcessExecutablePath[] = FPL("chrome");

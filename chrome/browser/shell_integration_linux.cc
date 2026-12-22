@@ -470,6 +470,8 @@ std::string GetProgramClassClass() {
 std::string GetIconName() {
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
   return "google-chrome";
+#elif BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+  return "velloc";
 #else  // BUILDFLAG(CHROMIUM_BRANDING)
   return "chromium-browser";
 #endif

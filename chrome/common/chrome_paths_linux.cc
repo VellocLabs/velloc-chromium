@@ -15,6 +15,7 @@
 #include "base/strings/string_util.h"
 #include "build/branding_buildflags.h"
 #include "build/build_config.h"
+#include "chrome/common/buildflags.h"
 #include "chrome/common/channel_info.h"
 #include "chrome/common/chrome_paths_internal.h"
 
@@ -94,6 +95,8 @@ bool GetDefaultUserDataDirectory(base::FilePath* result) {
   std::string data_dir_basename = "google-chrome-for-testing";
 #elif BUILDFLAG(GOOGLE_CHROME_BRANDING)
   std::string data_dir_basename = "google-chrome";
+#elif BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+  std::string data_dir_basename = "velloc";
 #else
   std::string data_dir_basename = "chromium";
 #endif

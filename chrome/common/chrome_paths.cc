@@ -469,6 +469,9 @@ bool PathProvider(int key, base::FilePath* result) {
 #elif BUILDFLAG(GOOGLE_CHROME_FOR_TESTING_BRANDING)
       cur = base::FilePath(FILE_PATH_LITERAL(
           "/etc/opt/chrome_for_testing/native-messaging-hosts"));
+#elif BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+      cur = base::FilePath(
+          FILE_PATH_LITERAL("/etc/velloc/native-messaging-hosts"));
 #else
       cur = base::FilePath(
           FILE_PATH_LITERAL("/etc/chromium/native-messaging-hosts"));

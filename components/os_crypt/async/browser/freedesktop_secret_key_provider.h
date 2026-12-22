@@ -157,6 +157,10 @@ class FreedesktopSecretKeyProvider : public KeyProvider {
   static constexpr char kKWalletFolder[] = "Chrome Keys";
   static constexpr char kKeyName[] = "Chrome Safe Storage";
   static constexpr char kAppName[] = "chrome";
+#elif defined(CUSTOM_BROWSER_LINUX_KEY_NAMES)
+  static constexpr char kKWalletFolder[] = "Velloc Keys";
+  static constexpr char kKeyName[] = "Velloc Safe Storage";
+  static constexpr char kAppName[] = "velloc";
 #else
   static constexpr char kKWalletFolder[] = "Chromium Keys";
   static constexpr char kKeyName[] = "Chromium Safe Storage";

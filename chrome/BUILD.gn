@@ -155,6 +155,9 @@ if (!is_android && !is_mac) {
   if (is_win) {
     # custom_browser (Velloc): the exe takes custom_browser_exe_name.
     _chrome_output_name = "initialexe/$custom_browser_exe_name"
+  } else if (is_linux) {
+    # custom_browser (Velloc): the Linux binary takes the same name.
+    _chrome_output_name = custom_browser_exe_name
   } else {
     _chrome_output_name = "chrome"
   }
@@ -1908,7 +1911,11 @@ if (is_linux || is_chromeos) {
     }
 
     extract_symbols("chrome_symbols") {
-      binary = "$root_out_dir/chrome"
+      if (is_linux) {
+        binary = "$root_out_dir/$custom_browser_exe_name"
+      } else {
+        binary = "$root_out_dir/chrome"
+      }
 
       if (current_cpu == "x86") {
         # GYP used "ia32" so keep that naming for back-compat.
