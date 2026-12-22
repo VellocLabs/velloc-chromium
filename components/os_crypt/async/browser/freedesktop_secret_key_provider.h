@@ -27,6 +27,10 @@
 #include "dbus/object_path.h"
 #include "dbus/object_proxy.h"
 
+#if defined(CUSTOM_BROWSER_LINUX_KEY_NAMES)
+#include "custom_browser/linux_names.h"
+#endif
+
 namespace os_crypt_async {
 
 // FreedesktopSecretKeyProvider uses the org.freedesktop.secrets interface
@@ -158,9 +162,11 @@ class FreedesktopSecretKeyProvider : public KeyProvider {
   static constexpr char kKeyName[] = "Chrome Safe Storage";
   static constexpr char kAppName[] = "chrome";
 #elif defined(CUSTOM_BROWSER_LINUX_KEY_NAMES)
-  static constexpr char kKWalletFolder[] = "Velloc Keys";
-  static constexpr char kKeyName[] = "Velloc Safe Storage";
-  static constexpr char kAppName[] = "velloc";
+  static constexpr char kKWalletFolder[] =
+      CUSTOM_BROWSER_LINUX_DISPLAY_NAME " Keys";
+  static constexpr char kKeyName[] =
+      CUSTOM_BROWSER_LINUX_DISPLAY_NAME " Safe Storage";
+  static constexpr char kAppName[] = CUSTOM_BROWSER_LINUX_NAME;
 #else
   static constexpr char kKWalletFolder[] = "Chromium Keys";
   static constexpr char kKeyName[] = "Chromium Safe Storage";

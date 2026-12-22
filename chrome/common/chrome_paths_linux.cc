@@ -19,6 +19,10 @@
 #include "chrome/common/channel_info.h"
 #include "chrome/common/chrome_paths_internal.h"
 
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+#include "custom_browser/linux_names.h"
+#endif
+
 namespace chrome {
 
 using base::nix::GetXDGDirectory;
@@ -96,7 +100,7 @@ bool GetDefaultUserDataDirectory(base::FilePath* result) {
 #elif BUILDFLAG(GOOGLE_CHROME_BRANDING)
   std::string data_dir_basename = "google-chrome";
 #elif BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
-  std::string data_dir_basename = "velloc";
+  std::string data_dir_basename = CUSTOM_BROWSER_LINUX_NAME;
 #else
   std::string data_dir_basename = "chromium";
 #endif

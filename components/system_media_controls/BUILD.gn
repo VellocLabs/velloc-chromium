@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//build/config/features.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
 import("linux/buildflags/buildflags.gni")
 
@@ -53,6 +54,9 @@ component("system_media_controls") {
       "//components/dbus",
       "//dbus",
     ]
+    if (is_linux && enable_custom_browser) {
+      defines += [ "CUSTOM_BROWSER_LINUX_MEDIA_NAME" ]
+    }
   } else if (is_mac) {
     sources = [
       "mac/now_playing_info_center_delegate.h",

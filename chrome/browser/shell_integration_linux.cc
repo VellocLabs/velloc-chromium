@@ -61,6 +61,10 @@
 #include <glib.h>
 #endif
 
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+#include "custom_browser/linux_names.h"
+#endif
+
 namespace shell_integration_linux {
 
 namespace {
@@ -471,7 +475,7 @@ std::string GetIconName() {
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
   return "google-chrome";
 #elif BUILDFLAG(ENABLE_CUSTOM_BROWSER)
-  return "velloc";
+  return CUSTOM_BROWSER_LINUX_NAME;
 #else  // BUILDFLAG(CHROMIUM_BRANDING)
   return "chromium-browser";
 #endif
@@ -876,6 +880,8 @@ std::string GetDirectLaunchUrlScheme() {
     case version_info::Channel::UNKNOWN:
       return "google-chrome";
   }
+#elif BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+  return CUSTOM_BROWSER_LINUX_NAME;
 #else
   return "chromium";
 #endif

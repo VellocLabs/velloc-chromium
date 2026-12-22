@@ -44,6 +44,10 @@
 #include "third_party/widevine/cdm/widevine_cdm_common.h"  // nogncheck
 #endif
 
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+#include "custom_browser/linux_names.h"
+#endif
+
 namespace {
 
 std::optional<bool> g_override_using_default_data_directory_for_testing;
@@ -54,6 +58,8 @@ std::optional<bool> g_override_using_default_data_directory_for_testing;
 const base::FilePath::CharType kFilepathSinglePrefExtensions[] =
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
     FILE_PATH_LITERAL("/usr/share/google-chrome/extensions");
+#elif BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+    FILE_PATH_LITERAL("/usr/share/" CUSTOM_BROWSER_LINUX_NAME "/extensions");
 #else
     FILE_PATH_LITERAL("/usr/share/chromium/extensions");
 #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)
@@ -470,8 +476,8 @@ bool PathProvider(int key, base::FilePath* result) {
       cur = base::FilePath(FILE_PATH_LITERAL(
           "/etc/opt/chrome_for_testing/native-messaging-hosts"));
 #elif BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
-      cur = base::FilePath(
-          FILE_PATH_LITERAL("/etc/velloc/native-messaging-hosts"));
+      cur = base::FilePath(FILE_PATH_LITERAL(
+          "/etc/" CUSTOM_BROWSER_LINUX_NAME "/native-messaging-hosts"));
 #else
       cur = base::FilePath(
           FILE_PATH_LITERAL("/etc/chromium/native-messaging-hosts"));
