@@ -2456,6 +2456,13 @@ component("base") {
     ]
   }
 
+  if (is_linux) {
+    import("//build/config/chrome_build.gni")
+    if (enable_custom_browser) {
+      defines += [ "CUSTOM_BROWSER_LINUX_APP_ID" ]
+    }
+  }
+
   if (is_posix && !is_apple) {
     sources += [
       "strings/sys_string_conversions_posix.cc",
