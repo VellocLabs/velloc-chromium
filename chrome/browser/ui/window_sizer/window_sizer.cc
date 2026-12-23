@@ -322,6 +322,10 @@ gfx::Rect WindowSizer::GetDefaultWindowBounds(
 
 #if BUILDFLAG(ENABLE_CUSTOM_BROWSER)
   int padding = 2 * kWindowTilePixels;
+#if BUILDFLAG(IS_LINUX)
+  // Wayland reports the whole display: leave room for a dock and a top bar.
+  padding = 5 * kWindowTilePixels;
+#endif
   int default_width = work_area.width() - 2 * padding;
   int default_height = work_area.height() - 2 * padding;
   return gfx::Rect(padding + work_area.x(), padding + work_area.y(), default_width,
