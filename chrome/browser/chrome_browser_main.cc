@@ -1796,7 +1796,7 @@ int ChromeBrowserMainParts::PreMainMessageLoopRunImpl() {
 #endif
 
   // Should be done before starting metrics recording.
-#if BUILDFLAG(IS_LINUX)
+#if BUILDFLAG(IS_LINUX) && !BUILDFLAG(ENABLE_CUSTOM_BROWSER)
   // On Linux, the EULA dialog requires Views, so it is shown here rather than
   // when applying the first-run prefs.
   if (first_run::IsChromeFirstRun() && master_prefs_->eula_required &&
