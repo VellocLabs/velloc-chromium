@@ -17,6 +17,7 @@
 #include "content/common/zygote/zygote_communication_linux.h"
 #include "content/public/browser/child_process_launcher_utils.h"
 #include "content/public/browser/content_browser_client.h"
+#include "content/public/common/buildflags.h"
 #include "content/public/common/content_client.h"
 #include "content/public/common/content_constants.h"
 #include "content/public/common/content_features.h"
@@ -67,6 +68,15 @@ bool ChildProcessLauncherHelper::BeforeLaunchOnLauncherThread(
     }
 
     options->environment = delegate_->GetEnvironment();
+
+#if BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+    // The person's terminal runs under this service and `sudo` has to work in
+    // it; the bit can not be cleared further down the process tree.
+    if (command_line()->GetSwitchValueASCII(switches::kUtilitySubType) ==
+        "nexus.mojom.NexusShellService") {
+      options->allow_new_privs = true;
+    }
+#endif
   } else {
     CHECK(GetZygoteForLaunch(), base::NotFatalUntil::M159);
     // Environment variables could be supported in the future, but are not

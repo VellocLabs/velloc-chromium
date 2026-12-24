@@ -126,6 +126,12 @@ if (is_linux && use_dbus) {
     ]
   }
 
+  if (is_linux && enable_custom_browser) {
+    config("custom_browser_linux_key_names") {
+      defines = [ "CUSTOM_BROWSER_LINUX_KEY_NAMES" ]
+    }
+  }
+
   source_set("freedesktop_secret_key_provider") {
     sources = [
       "freedesktop_secret_key_provider.cc",
@@ -141,6 +147,9 @@ if (is_linux && use_dbus) {
       "//dbus",
     ]
     public_deps = [ "//build:branding_buildflags" ]
+    if (is_linux && enable_custom_browser) {
+      public_configs = [ ":custom_browser_linux_key_names" ]
+    }
   }
 
   source_set("test_secret_portal") {

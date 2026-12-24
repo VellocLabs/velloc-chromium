@@ -7,6 +7,10 @@
 #include "build/branding_buildflags.h"
 #include "build/build_config.h"
 
+#if defined(CUSTOM_BROWSER_LINUX_PATHS)
+#include "custom_browser/linux_names.h"
+#endif
+
 namespace policy {
 
 // Directory for system-wide read-only policy files that allow sys-admins to set
@@ -17,6 +21,8 @@ namespace policy {
 const char kPolicyPath[] = "/etc/opt/chrome/policies";
 #elif BUILDFLAG(GOOGLE_CHROME_FOR_TESTING_BRANDING)
 const char kPolicyPath[] = "/etc/opt/chrome_for_testing/policies";
+#elif defined(CUSTOM_BROWSER_LINUX_PATHS)
+const char kPolicyPath[] = "/etc/" CUSTOM_BROWSER_LINUX_NAME "/policies";
 #else
 const char kPolicyPath[] = "/etc/chromium/policies";
 #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)

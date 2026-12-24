@@ -37,6 +37,10 @@
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia.h"
 
+#if defined(CUSTOM_BROWSER_LINUX_MEDIA_NAME)
+#include "custom_browser/linux_names.h"
+#endif
+
 namespace system_media_controls {
 
 // static
@@ -138,7 +142,11 @@ std::string GetSanitizedUTF8FromUTF16(const std::u16string& value) {
 }  // namespace
 
 const char kMprisAPIServiceNameFormatString[] =
+#if defined(CUSTOM_BROWSER_LINUX_MEDIA_NAME)
+    "org.mpris.MediaPlayer2." CUSTOM_BROWSER_LINUX_NAME ".instance%i";
+#else
     "org.mpris.MediaPlayer2.chromium.instance%i";
+#endif
 const char kMprisAPIObjectPath[] = "/org/mpris/MediaPlayer2";
 const char kMprisAPIInterfaceName[] = "org.mpris.MediaPlayer2";
 const char kMprisAPIPlayerInterfaceName[] = "org.mpris.MediaPlayer2.Player";

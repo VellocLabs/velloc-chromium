@@ -299,7 +299,12 @@ std::unique_ptr<ui::ThemeProvider> ThemeService::CreateBoundThemeProvider(
 // static
 void ThemeService::RegisterProfilePrefs(
     user_prefs::PrefRegistrySyncable* registry) {
-#if BUILDFLAG(IS_LINUX)
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+  // A toolkit theme makes GetBrowserColorScheme() ignore the user's choice of
+  // light or dark.
+  registry->RegisterIntegerPref(prefs::kSystemTheme,
+                                static_cast<int>(ui::SystemTheme::kDefault));
+#elif BUILDFLAG(IS_LINUX)
   registry->RegisterIntegerPref(prefs::kSystemTheme,
                                 static_cast<int>(ui::GetDefaultSystemTheme()));
 #endif

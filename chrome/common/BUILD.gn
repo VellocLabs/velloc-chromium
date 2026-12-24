@@ -105,6 +105,9 @@ source_set("channel_info") {
     deps += [ "//chromeos/ash/components/channel" ]
   } else if (is_posix) {
     sources += [ "channel_info_posix.cc" ]
+    if (is_linux) {
+      deps += [ ":buildflags" ]
+    }
   }
 }
 

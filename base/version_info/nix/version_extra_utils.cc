@@ -12,6 +12,10 @@
 #include "base/strings/strcat.h"
 #include "build/branding_buildflags.h"
 
+#if defined(CUSTOM_BROWSER_LINUX_APP_ID)
+#include "custom_browser/linux_names.h"
+#endif
+
 namespace version_info::nix {
 
 version_info::Channel GetChannel(base::Environment& env) {
@@ -38,6 +42,8 @@ bool IsExtendedStable(base::Environment& env) {
 std::string GetAppName(base::Environment& env) {
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
   static constexpr std::string_view kAppName = "com.google.Chrome";
+#elif defined(CUSTOM_BROWSER_LINUX_APP_ID)
+  static constexpr std::string_view kAppName = CUSTOM_BROWSER_LINUX_NAME;
 #else
   static constexpr std::string_view kAppName = "org.chromium.Chromium";
 #endif
@@ -63,6 +69,9 @@ std::string GetAppName(base::Environment& env) {
 std::string GetSessionNamePrefix(base::Environment& env) {
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
   static constexpr std::string_view kSessionNamePrefix = "chrome";
+#elif defined(CUSTOM_BROWSER_LINUX_APP_ID)
+  static constexpr std::string_view kSessionNamePrefix =
+      CUSTOM_BROWSER_LINUX_NAME;
 #else
   static constexpr std::string_view kSessionNamePrefix = "chromium";
 #endif

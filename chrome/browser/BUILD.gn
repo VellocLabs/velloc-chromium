@@ -1993,8 +1993,10 @@ source_set("core") {
       "//custom_browser/browser:browser",
       "//custom_browser/chromium_hooks:chrome_integration",
       "//custom_browser/chromium_hooks:hook_core",
-      "//custom_browser/installer:uninstall_protocol",
     ]
+    if (is_win) {
+      deps += [ "//custom_browser/installer:uninstall_protocol" ]
+    }
   }
 }
 
