@@ -25,6 +25,7 @@
 #include "base/time/time.h"
 #include "base/version_info/channel.h"
 #include "base/win/shortcut.h"
+#include "chrome/common/buildflags.h"
 #include "chrome/install_static/install_util.h"
 #include "chrome/installer/setup/install_params.h"
 #include "chrome/installer/setup/install_worker.h"
@@ -45,6 +46,10 @@
 #include "chrome/installer/util/util_constants.h"
 #include "chrome/installer/util/work_item.h"
 #include "chrome/installer/util/work_item_list.h"
+
+#if BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+#include "custom_browser/installer/app_registration.h"
+#endif
 
 namespace installer {
 
@@ -368,8 +373,16 @@ void RegisterChromeOnMachine(const InstallerState& installer_state,
   // Register Chrome as a browser with Windows.
   const base::FilePath chrome_exe(
       installer_state.target_path().Append(kChromeExe));
+#if BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+  // Not a web browser: registers the app alone, and takes back the browser
+  // registration an older version made.
+  custom_browser::installer::RegisterDesktopApp(
+      installer_state.root_key(), chrome_exe,
+      install_static::GetDirectLaunchUrlScheme());
+#else
   VLOG(1) << "Registering Chrome as browser: " << chrome_exe.value();
   ShellUtil::RegisterChromeBrowserBestEffort(chrome_exe);
+#endif
 }
 
 // Run a child process that will create/update a shortcut for an

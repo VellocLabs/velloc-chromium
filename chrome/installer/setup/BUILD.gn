@@ -132,6 +132,7 @@ if (is_win) {
       # uninstall.cc deletes ~/.velloc with the profile.
       deps += [
         "//chrome/common:buildflags",
+        "//custom_browser/installer:app_registration",
         "//custom_browser/installer:uninstall_data",
         "//custom_browser/installer:uninstall_protocol",
       ]
