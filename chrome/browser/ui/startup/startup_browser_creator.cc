@@ -1539,10 +1539,9 @@ void StartupBrowserCreator::ProcessCommandLineWithProfile(
   // clicked while the process is alive, e.g. kept alive by the launcher tray)
   // focuses or reopens the profile's kNexus window instead of falling through
   // to a fresh normal browser window. URL opens, --app, --incognito etc. are
-  // not plain relaunches and keep Chromium's handling below.
-  if (mode == StartupProfileMode::kBrowserWindow &&
-      custom_browser::window_util::HandlePlainRelaunch(profile,
-                                                       command_line)) {
+  // not plain relaunches and keep Chromium's handling below. |profile| is null
+  // when the profile picker is next.
+  if (custom_browser::window_util::HandlePlainRelaunch(profile, command_line)) {
     return;
   }
 #endif
