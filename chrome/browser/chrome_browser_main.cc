@@ -1808,6 +1808,10 @@ int ChromeBrowserMainParts::PreMainMessageLoopRunImpl() {
   // Now that the file thread has been started, start metrics.
   StartMetricsRecording();
 
+#if BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CUSTOM_BROWSER)
+  custom_browser::CustomBrowserMainExtraParts::BeforeKeyRead();
+#endif
+
   // Do any initializing in the browser process that requires all threads
   // running.
   browser_process_->PreMainMessageLoopRun();
